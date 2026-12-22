@@ -51,8 +51,8 @@
     koleksiLimit: PAGE_SIZE,
     favoriteIds: new Set(loadJsonArray(STORAGE_KEYS.fav)),
     practicedIds: new Set(loadJsonArray(STORAGE_KEYS.practiced)),
-    darkMode: localStorage.getItem(STORAGE_KEYS.dark) === "1",
-    textSizeIdx: Number(localStorage.getItem(STORAGE_KEYS.textSize) || 1) % TEXT_SIZES.length,
+    darkMode: safeStorageGet(STORAGE_KEYS.dark) === "1",
+    textSizeIdx: parseTextSizeIdx(safeStorageGet(STORAGE_KEYS.textSize)),
     selectedId: null,
     stageMode: false,
     autoScrolling: false,
@@ -127,9 +127,31 @@
     toast: document.getElementById("toast")
   };
 
+  function safeStorageGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage quota/privacy restrictions
+    }
+  }
+
+  function parseTextSizeIdx(raw) {
+    const num = Number.parseInt(raw ?? "1", 10);
+    if (!Number.isInteger(num) || num < 0) return 1;
+    return num % TEXT_SIZES.length;
+  }
+
   function loadJsonArray(key) {
     try {
-      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      const parsed = JSON.parse(safeStorageGet(key) || "[]");
       return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
@@ -137,7 +159,7 @@
   }
 
   function saveSet(key, set) {
-    localStorage.setItem(key, JSON.stringify([...set]));
+    safeStorageSet(key, JSON.stringify([...set]));
   }
 
   function showToast(msg) {
@@ -185,27 +207,29 @@
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#39;");
   }
 
   async function loadAllData() {
-    const manifestRes = await fetch("data/files.json");
-    const manifest = await manifestRes.json();
+    el.loadingBanner.classList.remove("hidden");
+    el.loadingBanner.innerHTML = `<div class="spinner" aria-hidden="true"></div><p>Memuat 1.000 Puisi &amp; 1.000 Pantun Islami...</p>`;
 
-    const loadGroup = async (files, jenis) => {
-      const chunks = await Promise.all(
-        files.map(async (file) => {
-          const r = await fetch(`data/${file}`);
-          return r.json();
-        })
-      );
-      return chunks.flat().map((item) => ({ ...item, jenis })).sort((a, b) => a.nomor - b.nomor);
-    };
+    const res = await fetch("/data/karya.json", { cache: "no-cache" });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    const payload = await res.json();
+    if (!Array.isArray(payload.puisi) || !Array.isArray(payload.pantun)) {
+      throw new Error("Format data tidak valid");
+    }
 
-    const [puisi, pantun] = await Promise.all([
-      loadGroup(manifest.puisi, "PUISI"),
-      loadGroup(manifest.pantun, "PANTUN")
-    ]);
+    const puisi = payload.puisi
+      .map((item) => ({ ...item, jenis: "PUISI" }))
+      .sort((a, b) => a.nomor - b.nomor);
+    const pantun = payload.pantun
+      .map((item) => ({ ...item, jenis: "PANTUN" }))
+      .sort((a, b) => a.nomor - b.nomor);
 
     state.puisiList = puisi;
     state.pantunList = pantun;
@@ -382,7 +406,7 @@
     const secs = isPuisi ? PUISI_JENJANG : PANTUN_ACARA;
     const filtered = getFilteredKoleksi();
 
-    el.koleksiBannerImg.src = isPuisi ? "img/img_puisi_banner.jpg" : "img/img_pantun_banner.jpg";
+    el.koleksiBannerImg.src = isPuisi ? "/img/img_puisi_banner.jpg" : "/img/img_pantun_banner.jpg";
     el.koleksiCountPill.textContent = `Menampilkan ${filtered.length} dari ${totalCount}`;
     el.koleksiHeadline.textContent = isPuisi
       ? `${totalCount.toLocaleString("id-ID")} Puisi Islami`
@@ -697,7 +721,7 @@
 
   const toggleDark = () => {
     state.darkMode = !state.darkMode;
-    localStorage.setItem(STORAGE_KEYS.dark, state.darkMode ? "1" : "0");
+    safeStorageSet(STORAGE_KEYS.dark, state.darkMode ? "1" : "0");
     applyTheme();
   };
   document.getElementById("btnSidebarDarkMode").addEventListener("click", toggleDark);
@@ -834,7 +858,7 @@
 
   const cycleTextSize = () => {
     state.textSizeIdx = (state.textSizeIdx + 1) % TEXT_SIZES.length;
-    localStorage.setItem(STORAGE_KEYS.textSize, String(state.textSizeIdx));
+    safeStorageSet(STORAGE_KEYS.textSize, String(state.textSizeIdx));
     renderDetailAndStage();
   };
   el.btnCycleTextSize.addEventListener("click", cycleTextSize);
@@ -888,13 +912,41 @@
     }
   });
 
+  document.body.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (state.stageMode) {
+        state.stageMode = false;
+        renderDetailAndStage();
+      } else if (state.selectedId) {
+        state.selectedId = null;
+        renderAll();
+      }
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".karya-card[data-open-id]")) {
+      e.preventDefault();
+      openDetail(e.target.getAttribute("data-open-id"), false);
+    }
+  });
+
   window.addEventListener("resize", () => {
     if (state.selectedId) renderDetailAndStage();
   });
 
+  function startLoad() {
+    loadAllData().catch((err) => {
+      console.error(err);
+      el.loadingBanner.innerHTML = `
+        <div>
+          <p style="margin:0 0 8px;">Gagal memuat data puisi &amp; pantun. Periksa koneksi lalu coba lagi.</p>
+          <button id="btnRetryLoad" class="btn-tonal" type="button">Coba Muat Ulang</button>
+        </div>
+      `;
+      const retryBtn = document.getElementById("btnRetryLoad");
+      if (retryBtn) retryBtn.addEventListener("click", startLoad);
+    });
+  }
+
   applyTheme();
-  loadAllData().catch((err) => {
-    console.error(err);
-    el.loadingBanner.innerHTML = `<p>Gagal memuat data puisi &amp; pantun. Pastikan situs dijalankan via web server (bukan file:// langsung).</p>`;
-  });
+  startLoad();
 })();

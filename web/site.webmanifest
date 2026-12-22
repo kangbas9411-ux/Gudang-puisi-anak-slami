@@ -8,7 +8,7 @@
   "theme_color": "#0B6B50",
   "icons": [
     {
-      "src": "img/ic_app_logo.jpg",
+      "src": "/img/ic_app_logo.jpg",
       "sizes": "512x512",
       "type": "image/jpeg"
     }
