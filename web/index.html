@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gudang Puisi Islami — 1.000 Puisi &amp; 1.000 Pantun TPA/TPQ | kangbas.my.id</title>
+  <meta name="description" content="Gudang Puisi Islami untuk TPA/TPQ: koleksi lengkap 1.000 Puisi Islami dan 1.000 Pantun Islami berima a-b-a-b dilengkapi hikmah, tips pentas, mode panggung teleprompter, dan pembacaan suara." />
+  <link rel="canonical" href="https://kangbas.my.id/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kangbas.my.id/" />
+  <meta property="og:title" content="Gudang Puisi Islami — 2.000 Karya TPA / TPQ" />
+  <meta property="og:description" content="1.000 Puisi Islami &amp; 1.000 Pantun Islami siap pakai untuk hafalan santri, apel pagi, MC acara, lomba da'i, dan pentas seni TPA/TPQ." />
+  <meta property="og:image" content="https://kangbas.my.id/img/img_hero_tpa.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0B6B50" />
+  <link rel="icon" type="image/jpeg" href="img/ic_app_logo.jpg" />
+  <link rel="apple-touch-icon" href="img/ic_app_logo.jpg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Permanent Sidebar -->
+    <aside class="desktop-sidebar" aria-label="Navigasi Desktop">
+      <div class="brand-card">
+        <img src="img/ic_app_logo.jpg" alt="Logo Gudang Puisi Islami" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">Gudang Puisi Islami</span>
+          <span class="brand-sub" id="sidebarCountBadge">2.000 Karya TPA/TPQ</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="beranda" type="button">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span class="nav-label">Beranda</span>
+        </button>
+        <button class="nav-item" data-tab="puisi" type="button">
+          <span class="nav-icon" aria-hidden="true">📖</span>
+          <span class="nav-label">Puisi Islami</span>
+          <span class="nav-badge" id="badgePuisiCount">1000</span>
+        </button>
+        <button class="nav-item" data-tab="pantun" type="button">
+          <span class="nav-icon" aria-hidden="true">🎙️</span>
+          <span class="nav-label">Pantun Islami</span>
+          <span class="nav-badge" id="badgePantunCount">1000</span>
+        </button>
+        <button class="nav-item" data-tab="favorit" type="button">
+          <span class="nav-icon" aria-hidden="true">❤️</span>
+          <span class="nav-label">Favorit &amp; Latihan</span>
+          <span class="nav-badge" id="badgeFavCount">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btnSidebarStageRandom" class="btn-tonal full-width" type="button">
+          🎤 Mode Pentas Acak
+        </button>
+        <button id="btnSidebarDarkMode" class="btn-outline full-width" type="button">
+          🌙 Mode Malam
+        </button>
+        <div class="domain-pill">
+          <span aria-hidden="true">🌐</span>
+          <div>
+            <strong>kangbas.my.id</strong>
+            <small>Edisi Desktop &amp; Mobile Web</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="mobile-brand">
+          <img src="img/ic_app_logo.jpg" alt="Logo" class="mobile-logo" />
+          <div>
+            <strong>Gudang Puisi Islami</strong>
+            <small>TPA / TPQ • kangbas.my.id</small>
+          </div>
+        </div>
+        <button id="btnMobileDarkMode" class="icon-pill-btn" type="button" aria-label="Ganti mode tampilan">
+          🌙
+        </button>
+      </header>
+
+      <!-- Workspace (Supports Desktop Master-Detail Split View) -->
+      <div class="workspace" id="workspace">
+        <main class="list-pane" id="listPane">
+          <div id="loadingBanner" class="loading-box">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Memuat 1.000 Puisi &amp; 1.000 Pantun Islami...</p>
+          </div>
+
+          <!-- TAB: BERANDA -->
+          <section id="viewBeranda" class="tab-view active" aria-labelledby="heroTitle">
+            <div class="hero-card">
+              <div class="hero-media">
+                <img src="img/img_hero_tpa.jpg" alt="Anak-anak TPA membaca puisi Islami" />
+                <div class="hero-overlay"></div>
+                <div class="hero-top-pill">🎓 Edisi Khusus TPA / TPQ • kangbas.my.id</div>
+                <div class="hero-title-wrap">
+                  <h1 id="heroTitle">Gudang Puisi Islami</h1>
+                  <p id="heroSubtitle">1.000 Puisi Islami • 1.000 Pantun Berima a-b-a-b</p>
+                </div>
+              </div>
+              <div class="hero-body">
+                <div class="progress-row">
+                  <span>⭐ Progres Hafalan &amp; Latihan Santri</span>
+                  <strong id="heroProgressLabel">0 / 2000</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="heroProgressFill" style="width: 0%"></div>
+                </div>
+                <div class="hero-actions">
+                  <button id="btnHeroPuisi" class="btn-primary" type="button">📖 Jelajahi 1.000 Puisi</button>
+                  <button id="btnHeroPantun" class="btn-secondary" type="button">🎙️ Jelajahi 1.000 Pantun</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quick-actions-grid">
+              <button id="btnQuickRandomPuisi" class="quick-tile tone-emerald" type="button">
+                <span>🎲</span>
+                <strong>Puisi Acak</strong>
+              </button>
+              <button id="btnQuickRandomPantun" class="quick-tile tone-gold" type="button">
+                <span>✨</span>
+                <strong>Pantun Acak</strong>
+              </button>
+              <button id="btnQuickStageMode" class="quick-tile tone-teal" type="button">
+                <span>🎤</span>
+                <strong>Mode Pentas</strong>
+              </button>
+            </div>
+
+            <div class="section-block">
+              <div class="section-head">
+                <div>
+                  <h2>Pilihan Hari Ini untuk TPA</h2>
+                  <p>Cocok dibaca bersama sebelum mengaji dimulai</p>
+                </div>
+              </div>
+              <div class="spotlight-grid" id="dailySpotlightGrid"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-head">
+                <div>
+                  <h2>Cari Berdasarkan Acara TPA</h2>
+                  <p>Pilih pantun siap pakai untuk MC, apel pagi &amp; lomba</p>
+                </div>
+              </div>
+              <div class="chip-scroll" id="quickAcaraRow"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-head row-between">
+                <div>
+                  <h2>8 Tema Puisi Islami</h2>
+                  <p id="berandaPuisiSub">1.000 puisi untuk TK, SD &amp; Lomba Pentas</p>
+                </div>
+                <button class="btn-link" id="btnAllPuisiLink" type="button">Semua →</button>
+              </div>
+              <div class="category-grid" id="berandaPuisiCats"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-head row-between">
+                <div>
+                  <h2>8 Tema Pantun Islami</h2>
+                  <p id="berandaPantunSub">1.000 pantun ceria &amp; nasihat berima a-b-a-b</p>
+                </div>
+                <button class="btn-link" id="btnAllPantunLink" type="button">Semua →</button>
+              </div>
+              <div class="category-grid" id="berandaPantunCats"></div>
+            </div>
+          </section>
+
+          <!-- TAB: PUISI & PANTUN (Shared Collection Layout) -->
+          <section id="viewKoleksi" class="tab-view" aria-live="polite">
+            <div class="koleksi-banner" id="koleksiBanner">
+              <img id="koleksiBannerImg" src="img/img_puisi_banner.jpg" alt="Koleksi Karya" />
+              <div class="koleksi-banner-overlay"></div>
+              <div class="koleksi-banner-content">
+                <div>
+                  <span class="count-pill" id="koleksiCountPill">Menampilkan 1000 dari 1000</span>
+                  <h2 id="koleksiHeadline">1.000 Puisi Islami</h2>
+                  <p id="koleksiSubheadline">Syair indah untuk lomba, hafalan, &amp; perenungan santri</p>
+                </div>
+                <button id="btnKoleksiRandom" class="btn-tonal" type="button">🎲 Acak</button>
+              </div>
+            </div>
+
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input id="koleksiSearchInput" type="search" placeholder="Cari judul, nomor (#750), bait, atau hikmah..." autocomplete="off" />
+              <button id="btnClearSearch" class="clear-search hidden" type="button" aria-label="Hapus pencarian">✕</button>
+            </div>
+
+            <div class="filters-wrap">
+              <div class="chip-scroll" id="koleksiCategoryChips"></div>
+              <div class="chip-scroll" id="koleksiSecondaryChips"></div>
+              <div class="chip-scroll jump-row" id="koleksiJumpChips"></div>
+            </div>
+
+            <div class="karya-grid" id="koleksiGrid"></div>
+
+            <div id="koleksiLoadMoreWrap" class="load-more-wrap hidden">
+              <button id="btnLoadMoreKoleksi" class="btn-tonal" type="button">Tampilkan Lebih Banyak</button>
+            </div>
+
+            <div id="koleksiEmpty" class="empty-state hidden">
+              <div class="empty-emoji">🔍</div>
+              <h3>Karya tidak ditemukan</h3>
+              <p>Coba ubah kata kunci pencarian atau pilih kategori "Semua".</p>
+              <button id="btnResetKoleksiFilters" class="btn-tonal" type="button">Reset Filter</button>
+            </div>
+          </section>
+
+          <!-- TAB: FAVORIT & LATIHAN -->
+          <section id="viewFavorit" class="tab-view">
+            <div class="favorit-summary-card">
+              <div class="favorit-summary-top">
+                <div>
+                  <h2>Simpanan &amp; Latihan TPA</h2>
+                  <span class="rank-pill" id="favoritRankPill">🏆 Peringkat: Santri Pemula</span>
+                </div>
+                <div class="practiced-counter-box">
+                  <strong id="favoritPracticedNumber">0</strong>
+                  <span>Dilatih</span>
+                </div>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="favoritProgressFill" style="width: 0%"></div>
+              </div>
+              <p class="muted-note">Tandai karya yang sudah dibaca atau dihafal santri saat latihan TPA (tersimpan otomatis di browser Anda).</p>
+            </div>
+
+            <div class="segmented-row" role="tablist">
+              <button id="segFavorit" class="seg-btn active" type="button">❤️ Favorit (0)</button>
+              <button id="segPracticed" class="seg-btn" type="button">✅ Sudah Dilatih (0)</button>
+            </div>
+
+            <div class="chip-scroll" id="favoritJenisChips">
+              <button class="chip active" data-jenis="ALL" type="button">Semua</button>
+              <button class="chip" data-jenis="PUISI" type="button">Puisi</button>
+              <button class="chip" data-jenis="PANTUN" type="button">Pantun</button>
+            </div>
+
+            <div class="karya-grid" id="favoritGrid"></div>
+
+            <div id="favoritEmpty" class="empty-card hidden">
+              <img src="img/img_empty_favorit.jpg" alt="Belum ada favorit" />
+              <h3 id="favoritEmptyTitle">Belum ada Puisi atau Pantun favorit</h3>
+              <p>Tekan ikon hati untuk menyimpan karya favorit pentas, atau tandai 'Sudah Dilatih' saat santri selesai berlatih.</p>
+              <button id="btnFavoritExplore" class="btn-primary" type="button">✨ Jelajahi 2.000 Karya</button>
+            </div>
+          </section>
+        </main>
+
+        <!-- Detail Reader Pane (Split-pane on Desktop, Full overlay on Mobile) -->
+        <section class="detail-pane hidden" id="detailPane" aria-label="Pembaca Karya">
+          <div class="detail-topbar">
+            <button id="btnDetailClose" class="icon-btn" type="button" aria-label="Tutup pembaca">←</button>
+            <div class="detail-topbar-title">
+              <strong id="detailTopLabel">Puisi #001</strong>
+              <span id="detailTopCategory">Kategori</span>
+            </div>
+            <div class="detail-topbar-actions">
+              <button id="btnDetailFav" class="icon-btn" type="button" aria-label="Simpan favorit">🤍</button>
+              <button id="btnDetailStage" class="btn-stage-pill" type="button">🎤 Pentas</button>
+            </div>
+          </div>
+
+          <div class="detail-scroll" id="detailScroll">
+            <div class="detail-meta-row">
+              <div class="badges-group">
+                <span class="meta-badge primary" id="detailJenjangBadge">SD / TPA Dasar</span>
+                <span class="meta-badge gold" id="detailAcaraBadge">Pentas Seni</span>
+              </div>
+              <button id="btnCycleTextSize" class="chip" type="button">Aa Sedang</button>
+            </div>
+
+            <article class="manuscript-card">
+              <h2 id="detailJudul" class="manuscript-title">Judul Karya</h2>
+              <div class="manuscript-divider"></div>
+              <div id="detailBody" class="manuscript-body size-sedang"></div>
+            </article>
+
+            <div class="detail-action-grid">
+              <button id="btnDetailTts" class="btn-primary" type="button">🔊 Bacakan</button>
+              <button id="btnDetailPracticed" class="btn-tonal" type="button">⭕ Tandai Hafal</button>
+              <button id="btnDetailCopy" class="btn-outline" type="button">📋 Salin Teks</button>
+              <button id="btnDetailShare" class="btn-outline" type="button">📤 Bagikan</button>
+            </div>
+
+            <div class="info-card warm-gold">
+              <span class="info-icon" aria-hidden="true">💡</span>
+              <div>
+                <strong>Pesan Hikmah untuk Santri</strong>
+                <p id="detailHikmah"></p>
+              </div>
+            </div>
+
+            <div class="info-card warm-teal">
+              <span class="info-icon" aria-hidden="true">✨</span>
+              <div>
+                <strong>Tips Pembacaan &amp; Ekspresi Pentas</strong>
+                <p id="detailTips"></p>
+              </div>
+            </div>
+
+            <div class="detail-nav-row">
+              <button id="btnDetailPrev" class="btn-tonal" type="button">← Sebelumnya</button>
+              <button id="btnDetailNext" class="btn-tonal" type="button">Berikutnya →</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Bawah">
+      <button class="bottom-nav-item active" data-tab="beranda" type="button">
+        <span>🏠</span>
+        <small>Beranda</small>
+      </button>
+      <button class="bottom-nav-item" data-tab="puisi" type="button">
+        <span>📖</span>
+        <small>Puisi</small>
+      </button>
+      <button class="bottom-nav-item" data-tab="pantun" type="button">
+        <span>🎙️</span>
+        <small>Pantun</small>
+      </button>
+      <button class="bottom-nav-item" data-tab="favorit" type="button">
+        <span>❤️</span>
+        <small>Favorit</small>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Stage / Teleprompter Overlay -->
+  <div id="stageOverlay" class="stage-overlay hidden" role="dialog" aria-modal="true" aria-label="Mode Pentas TPA">
+    <div class="stage-topbar">
+      <button id="btnStageClose" class="stage-btn-ghost" type="button">← Tutup Pentas</button>
+      <strong>MODE PENTAS TPA</strong>
+      <button id="btnStageTextSize" class="stage-btn-ghost" type="button">Aa Sedang</button>
+    </div>
+
+    <div class="stage-controls">
+      <button id="btnStageAutoScroll" class="stage-btn-gold" type="button">▶ Gulir Otomatis</button>
+      <div class="stage-speed-group">
+        <button class="speed-btn" data-speed="lambat" type="button">Lambat</button>
+        <button class="speed-btn active" data-speed="sedang" type="button">Sedang</button>
+        <button class="speed-btn" data-speed="cepat" type="button">Cepat</button>
+      </div>
+    </div>
+
+    <div class="stage-scroll" id="stageScroll">
+      <h2 id="stageJudul" class="stage-title"></h2>
+      <div id="stageBody" class="stage-body size-sedang"></div>
+      <div class="stage-tips" id="stageTips"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

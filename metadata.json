@@ -1,0 +1,6 @@
+{
+  "name": "Gudang Puisi Islami",
+  "description": "Koleksi 200 Puisi Islami dan 200 Pantun Islami lengkap untuk santri, ustadz, dan kegiatan pentas seni TPA/TPQ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Gudang Puisi Islami</string>
+    <string name="nav_beranda">Beranda</string>
+    <string name="nav_puisi">Puisi</string>
+    <string name="nav_pantun">Pantun</string>
+    <string name="nav_favorit">Favorit</string>
+    <string name="cd_hero_tpa">Ilustrasi anak-anak TPA membaca puisi Islami di taman masjid</string>
+    <string name="cd_puisi_banner">Ilustrasi kitab puisi Islami dan pena bulu di atas meja kayu</string>
+    <string name="cd_pantun_banner">Ilustrasi panggung pentas seni TPA Nusantara dengan lentera</string>
+    <string name="cd_empty_favorit">Ilustrasi lentera emas dan buku puisi Islami</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_favorite">Tandai favorit</string>
+    <string name="cd_share">Bagikan karya</string>
+    <string name="cd_copy">Salin teks</string>
+    <string name="cd_speak">Bacakan suara</string>
+</resources>
